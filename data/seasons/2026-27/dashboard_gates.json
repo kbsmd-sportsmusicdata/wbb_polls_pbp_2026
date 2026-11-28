@@ -1,13 +1,13 @@
 {
-  "run_date": "2026-11-25",
+  "run_date": "2026-11-28",
   "metrics": {
     "polls_released": 4,
     "complete_weeks": 3,
     "teams": 27,
-    "unique_games": 166,
+    "unique_games": 183,
     "upsets": 5,
-    "top25_matchups": 13,
-    "min_games_per_team": 4,
+    "top25_matchups": 14,
+    "min_games_per_team": 5,
     "pct_teams_games_ge2": 1.0,
     "pct_teams_games_ge3": 1.0,
     "pct_teams_home_ge2": 0.963,
@@ -16,8 +16,8 @@
     "pct_teams_top25_ge2": 0.185,
     "watchlist_teams": 20,
     "pyth_teams": 27,
-    "pct_teams_pyth_games_ge8": 0.111,
-    "min_pyth_games": 4
+    "pct_teams_pyth_games_ge8": 0.407,
+    "min_pyth_games": 5
   },
   "sections": [
     {
@@ -110,7 +110,7 @@
           "metric": "unique_games",
           "op": ">=",
           "need": 20,
-          "have": 166,
+          "have": 183,
           "met": true
         }
       ]
@@ -193,7 +193,7 @@
           "metric": "unique_games",
           "op": ">=",
           "need": 50,
-          "have": 166,
+          "have": 183,
           "met": true
         }
       ]
@@ -238,7 +238,7 @@
           "metric": "top25_matchups",
           "op": ">=",
           "need": 5,
-          "have": 13,
+          "have": 14,
           "met": true
         }
       ]
@@ -302,7 +302,7 @@
           "metric": "unique_games",
           "op": ">=",
           "need": 150,
-          "have": 166,
+          "have": 183,
           "met": true
         },
         {
