@@ -24,8 +24,11 @@ Usage:
 """
 
 import logging
+import re
 import sys
 import time
+import xml.etree.ElementTree as ET
+import zipfile
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
@@ -178,7 +181,8 @@ def find_latest_manual_export() -> Optional[Path]:
     """
     try:
         # Find all manual export files
-        manual_files = list(DATA_DIR.glob("net_rankings_manual_*.csv"))
+        manual_files = list(DATA_DIR.glob("net_rankings_manual_*.csv")) + \
+                       list(DATA_DIR.glob("net_rankings_manual_*.xlsx"))
 
         if not manual_files:
             logger.warning("No manual export files found in data directory")
@@ -198,6 +202,49 @@ def find_latest_manual_export() -> Optional[Path]:
         return None
 
 
+def is_xlsx_file(path: Path) -> bool:
+    """True if the file is a zip container (xlsx), whatever its extension."""
+    with open(path, 'rb') as f:
+        return f.read(4) == b'PK\x03\x04'
+
+
+def read_xlsx(path: Path) -> pd.DataFrame:
+    """
+    Reads the first sheet of an .xlsx as strings (header row = first row).
+
+    Parses the sheet XML directly instead of using openpyxl, which rejects the
+    stylesheet in NCAA's Excel exports. Values are kept as written so W-L
+    strings like '21-0' survive.
+    """
+    ns = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+    with zipfile.ZipFile(path) as z:
+        shared = []
+        if 'xl/sharedStrings.xml' in z.namelist():
+            for si in ET.fromstring(z.read('xl/sharedStrings.xml')).iter(f'{ns}si'):
+                shared.append(''.join(t.text or '' for t in si.iter(f'{ns}t')))
+        sheet = sorted(n for n in z.namelist() if re.match(r'xl/worksheets/sheet\d+\.xml$', n))[0]
+        rows = []
+        for r in ET.fromstring(z.read(sheet)).iter(f'{ns}row'):
+            cells = {}
+            for c in r.iter(f'{ns}c'):
+                idx = 0
+                for ch in re.match(r'[A-Z]+', c.get('r')).group():
+                    idx = idx * 26 + ord(ch) - 64
+                v = c.find(f'{ns}v')
+                if c.get('t') == 'inlineStr':
+                    val = ''.join(t.text or '' for t in c.iter(f'{ns}t'))
+                elif v is None:
+                    val = ''
+                else:
+                    val = shared[int(v.text)] if c.get('t') == 's' else v.text
+                cells[idx - 1] = val
+            rows.append([cells.get(i, '') for i in range(max(cells) + 1)] if cells else [])
+    width = max(len(r) for r in rows)
+    rows = [r + [''] * (width - len(r)) for r in rows]
+    df = pd.DataFrame(rows[1:], columns=rows[0])
+    return df.replace('', pd.NA).dropna(how='all').reset_index(drop=True)
+
+
 def load_manual_export(csv_path: Path) -> Optional[pd.DataFrame]:
     """
     Loads NET rankings from a manually exported CSV file.
@@ -215,9 +262,20 @@ def load_manual_export(csv_path: Path) -> Optional[pd.DataFrame]:
             logger.error(f"File not found: {csv_path}")
             return None
 
-        # Read CSV/TSV with auto-detected separator
-        df = pd.read_csv(csv_path, sep=None, engine='python')
+        if csv_path.suffix.lower() == '.xlsx' or is_xlsx_file(csv_path):
+            # Excel export (also catches an .xlsx mistakenly saved as .csv)
+            df = read_xlsx(csv_path)
+        else:
+            # Read CSV/TSV with auto-detected separator
+            df = pd.read_csv(csv_path, sep=None, engine='python')
         logger.info(f"Loaded {len(df)} rows from manual export")
+
+        # Excel exports have no date column; derive it from the filename
+        # (net_rankings_manual_YYYYMMDD.*) to match earlier manual exports.
+        if 'date' not in df.columns and 'Date' not in df.columns:
+            m = re.search(r'(\d{8})', csv_path.stem)
+            if m:
+                df.insert(0, 'date', datetime.strptime(m.group(1), '%Y%m%d').strftime('%Y-%m-%d'))
 
         # Standardize column names
         df = standardize_columns(df)
@@ -308,13 +366,14 @@ def parse_aq_fields(df: pd.DataFrame) -> pd.DataFrame:
     if 'team' not in df.columns:
         return df
 
-    # Extract any parenthetical qualifier from the suffix of the team name.
-    extracted = df['team'].str.extract(r'\s*\(([^)]+)\)$', expand=False)
+    # Only '(AQ)' is a qualifier. Other parentheticals are part of the school
+    # name (e.g. 'Miami (OH)', "Saint Mary's (CA)") and must be left intact.
+    extracted = df['team'].str.extract(r'\s*\((AQ)\)$', expand=False)
     df['automatic_qualifier'] = extracted.fillna('Non')
     df['conference_winner']   = (extracted == 'AQ').astype(int)
 
-    # Clean team name: remove the parenthetical suffix and surrounding whitespace.
-    df['team'] = df['team'].str.replace(r'\s*\([^)]+\)$', '', regex=True).str.strip()
+    # Clean team name: remove only the (AQ) suffix and surrounding whitespace.
+    df['team'] = df['team'].str.replace(r'\s*\(AQ\)$', '', regex=True).str.strip()
 
     return df
 
