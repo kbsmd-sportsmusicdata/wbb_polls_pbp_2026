@@ -43,7 +43,14 @@ jobs:
         run: python scrape_schedule.py
 
       - name: Run NET rankings scraper
-        run: python scrape_net_rankings.py || echo "NET rankings scraper failed (may require manual export)"
+        # stats.ncaa.org blocks GitHub runners (403), so fall back to the newest
+        # manual export in data/seasons/<season>/net_rankings/ (upload an .xlsx or
+        # .csv named net_rankings_manual_YYYYMMDD.*). The fallback skips exports
+        # already in the master, so a stale file is never re-appended.
+        run: |
+          python scrape_net_rankings.py \
+            || python scrape_net_rankings.py --latest-manual-if-new \
+            || echo "::warning::NET rankings scrape blocked and no usable manual export found"
         continue-on-error: true
 
       - name: Filter schedule to Top 50 teams

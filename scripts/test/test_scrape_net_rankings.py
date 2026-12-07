@@ -82,3 +82,26 @@ def test_load_manual_export_plain_csv_unchanged(tmp_path):
     f.write_text("Team,Conference,NET Rank\nUConn,Big East,1\n")
     df = snr.load_manual_export(f)
     assert df["team"].tolist() == ["UConn"]
+
+
+def test_manual_export_already_loaded(tmp_path, monkeypatch):
+    monkeypatch.setattr(snr, "DATA_DIR", tmp_path)
+    export = tmp_path / "net_rankings_manual_20261206.xlsx"
+    export.write_bytes(b"x")
+    # No master yet -> not loaded
+    assert snr.manual_export_already_loaded(export) is False
+    (tmp_path / "net_rankings_master.csv").write_text(
+        "date,team,net_rank\n2026-12-06,UConn,1\n")
+    assert snr.manual_export_already_loaded(export) is True
+    newer = tmp_path / "net_rankings_manual_20261213.xlsx"
+    newer.write_bytes(b"x")
+    assert snr.manual_export_already_loaded(newer) is False
+
+
+def test_manual_export_already_loaded_handles_slash_dates(tmp_path, monkeypatch):
+    monkeypatch.setattr(snr, "DATA_DIR", tmp_path)
+    (tmp_path / "net_rankings_master.csv").write_text(
+        "Date,team,net_rank\n2026/04/05,UConn,1\n")
+    export = tmp_path / "net_rankings_manual_20260405.csv"
+    export.write_text("x")
+    assert snr.manual_export_already_loaded(export) is True
