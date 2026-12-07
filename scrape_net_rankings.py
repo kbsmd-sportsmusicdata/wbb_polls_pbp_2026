@@ -7,15 +7,15 @@ which are used for filtering schedule data to relevant matchups.
 
 MANUAL WORKAROUND:
     If scraping fails due to bot protection (403 errors), you can manually export:
-    1. Visit: https://stats.ncaa.org/selection_rankings/nitty_gritties/48409
+    1. Visit the URL for the current season (see config/net_season_ids.json; 2026-27 = .../nitty_gritties/56209)
     2. Click the "Excel" button to download CSV
-    3. Save as: data/net_rankings/net_rankings_manual_YYYYMMDD.csv
-    4. Run: python scrape_net_rankings.py --manual data/net_rankings/net_rankings_manual_YYYYMMDD.csv
+    3. Save as: data/seasons/2026-27/net_rankings/net_rankings_manual_YYYYMMDD.csv
+    4. Run: python scrape_net_rankings.py --manual data/seasons/2026-27/net_rankings/net_rankings_manual_YYYYMMDD.csv
        Or: python scrape_net_rankings.py --latest-manual (auto-detects most recent)
 
 Output:
-    - data/net_rankings/net_rankings_YYYYMMDD.csv (daily snapshot)
-    - data/net_rankings/net_rankings_master.csv (cumulative history)
+    - data/seasons/2026-27/net_rankings/net_rankings_YYYYMMDD.csv (daily snapshot)
+    - data/seasons/2026-27/net_rankings/net_rankings_master.csv (cumulative history)
 
 Usage:
     python scrape_net_rankings.py                  # Auto-scrape
@@ -36,6 +36,7 @@ from bs4 import BeautifulSoup
 
 # Import centralized team name standardization
 from team_name_utils import standardize_team_names as apply_team_name_standardization
+from season_config import get_net_rankings_url, get_season_net_dir
 
 # Configure logging
 logging.basicConfig(
@@ -45,8 +46,10 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Constants
-BASE_URL = "https://stats.ncaa.org/selection_rankings/nitty_gritties/48409"
-DATA_DIR = Path("data/net_rankings")
+# Season-scoped via config/net_season_ids.json -- see season_config.py.
+BASE_URL = get_net_rankings_url()
+# Season-scoped (data/seasons/2026-27/net_rankings/) -- see season_config.py.
+DATA_DIR = get_season_net_dir()
 TABLE_ID = "selection_rankings_nitty_gritty_data_table"  # From browser inspection
 
 # Enhanced headers to avoid bot detection
@@ -433,9 +436,9 @@ def main(manual_file: Optional[str] = None, use_latest_manual: bool = False):
         logger.error("Failed to obtain NET rankings data")
         logger.info("\n" + "="*60)
         logger.info("MANUAL WORKAROUND:")
-        logger.info("1. Visit: https://stats.ncaa.org/selection_rankings/nitty_gritties/48409")
+        logger.info(f"1. Visit: {BASE_URL}")
         logger.info("2. Click the 'Excel' button to download CSV")
-        logger.info("3. Save as: data/net_rankings/net_rankings_manual_YYYYMMDD.csv")
+        logger.info("3. Save as: data/seasons/2026-27/net_rankings/net_rankings_manual_YYYYMMDD.csv")
         logger.info("4. Run: python scrape_net_rankings.py --manual <path-to-csv>")
         logger.info("="*60 + "\n")
         return False

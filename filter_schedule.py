@@ -24,7 +24,7 @@ import pandas as pd
 
 # Import centralized team name standardization
 from team_name_utils import standardize_team_names
-from season_config import get_season_data_dir
+from season_config import get_season_data_dir, get_season_net_dir
 from watchlist_config import load_watchlist
 
 # Configure logging
@@ -38,7 +38,7 @@ logger = logging.getLogger(__name__)
 SCHEDULE_PATH = Path("data/wbb_schedule_master.parquet")
 # Season-scoped -- see season_config.py.
 POLLS_PATH = get_season_data_dir() / "polls_analytics.csv"
-NET_RANKINGS_PATH = Path("data/net_rankings/net_rankings_master.csv")
+NET_RANKINGS_PATH = get_season_net_dir() / "net_rankings_master.csv"
 OUTPUT_PATH = Path("data/wbb_schedule/schedule_filtered.csv")
 TOP_N_TEAMS = 50  # Include Top 50 teams
 
