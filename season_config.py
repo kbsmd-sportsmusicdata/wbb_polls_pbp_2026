@@ -11,8 +11,10 @@ them carry a season column, only team+poll_week/run_date) live under
 get_season_data_dir() instead of data/'s top level, so a new season's rows
 can never get deduped against a previous season's under the same label.
 The ratings/SOS pull (data/sos/ for 2025-26, <season dir>/sos/ afterwards --
-see get_season_sos_dir()) follows the same split. Files that dedup by date
-alone (NET rankings, schedule) and files that are season-independent (team_state_mapping.csv, the multi-season
+see get_season_sos_dir()) follows the same split, as do NET rankings
+(data/net_rankings/ for 2025-26, <season dir>/net_rankings/ afterwards -- see
+get_season_net_dir()). Files that dedup by date alone (schedule) and files
+that are season-independent (team_state_mapping.csv, the multi-season
 polls_historical_* archive) are untouched and stay at the top level.
 """
 import json
@@ -96,3 +98,20 @@ def get_season_sos_dir() -> Path:
         sos_dir = get_season_data_dir() / "sos"
     sos_dir.mkdir(parents=True, exist_ok=True)
     return sos_dir
+
+
+def get_season_net_dir() -> Path:
+    """Return the directory for the current season's NCAA NET rankings
+    (manual backups, dated snapshots, and net_rankings_master.csv).
+
+    For LEGACY_TOP_LEVEL_SEASON and earlier this is data/net_rankings/
+    (unchanged). For any later season it is <get_season_data_dir()>/net_rankings/,
+    e.g. data/seasons/2026-27/net_rankings/, created if missing.
+    """
+    season = get_current_season()
+    if season <= LEGACY_TOP_LEVEL_SEASON:
+        net_dir = DATA_DIR / "net_rankings"
+    else:
+        net_dir = get_season_data_dir() / "net_rankings"
+    net_dir.mkdir(parents=True, exist_ok=True)
+    return net_dir
