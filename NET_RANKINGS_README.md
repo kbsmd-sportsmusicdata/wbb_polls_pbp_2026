@@ -39,17 +39,19 @@ If auto-scraping fails due to bot protection:
 2. **Export Data:**
    - Click the **"Excel"** button (top right of table)
    - OR click **"Copy"** and paste into Excel/Google Sheets
-   - Save as CSV
+   - Save the download as-is (`.xlsx` is fine -- no need to convert it to CSV)
 
 3. **Save File:**
    ```bash
    # Save as (use current date):
-   data/seasons/2026-27/net_rankings/net_rankings_manual_YYYYMMDD.csv
+   data/seasons/2026-27/net_rankings/net_rankings_manual_YYYYMMDD.xlsx   # or .csv
    ```
+   Excel exports have no date column, so the script takes the date from the `YYYYMMDD` in the filename.
 
 4. **Import:**
    ```bash
-   python scrape_net_rankings.py --manual data/seasons/2026-27/net_rankings/net_rankings_manual_YYYYMMDD.csv
+   python scrape_net_rankings.py --manual data/seasons/2026-27/net_rankings/net_rankings_manual_YYYYMMDD.xlsx
+   # or: python scrape_net_rankings.py --latest-manual
    ```
 
 The script will:
