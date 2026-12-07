@@ -14,6 +14,25 @@ The NCAA stats site has bot protection (403 Forbidden errors) that prevents auto
 - ✅ Multiple table detection strategies
 - ⚠️ May still be blocked by firewall/proxy settings
 
+## Weekly Routine (keeping NET data fresh)
+
+GitHub's runners get a 403 from stats.ncaa.org, so in practice NET data comes from a manual export. The workflow ingests it for you:
+
+1. **Export** from the season's NET page (`config/net_season_ids.json` has the ID; 2026-27 is `.../nitty_gritties/56209`) with the **Excel** button.
+2. **Save the file as-is** (`.xlsx` is fine, no conversion) in `data/seasons/2026-27/net_rankings/` named `net_rankings_manual_YYYYMMDD.xlsx`, where `YYYYMMDD` is the date you exported. That date becomes the `date` column.
+3. **Commit it to `main`.** The next scheduled run (Tue/Sat 17:00 UTC), or a manual *Run workflow*, picks up the newest export, writes the dated snapshot, and appends to `net_rankings_master.csv`.
+
+**What to expect in the "Run NET rankings scraper" log:**
+
+| Log line | Meaning |
+|---|---|
+| `Received 403 Forbidden` (x3) | Normal. Auto-scrape is blocked; the fallback runs next. |
+| `Most recent: net_rankings_manual_YYYYMMDD.xlsx` then `Saved snapshot` / `Appended N rows` | Your new export was ingested. |
+| `Auto-scrape blocked; ... is already in the master file. NET data is stale until a newer manual export is uploaded.` | No new export since last time; nothing was changed. Upload a newer one. |
+| `::warning::NET rankings scrape blocked and no usable manual export found` | No export in the folder, or it failed to parse. Check the file name and format. |
+
+The step is green in all cases, so check this log line, not the step's status mark. Two things to know: the master dedups by run date, so a second export on a day that already has a run is picked up on the next day's run; and the Top 50 used by the schedule filter always comes from the latest data in the master.
+
 ## Usage Options
 
 ### Option 1: Auto-Scrape (Preferred)
@@ -105,15 +124,18 @@ The GitHub Actions workflow (`manual_and_sched.yml`) includes NET scraper:
 
 ```yaml
 - name: Run NET rankings scraper
-  run: python scrape_net_rankings.py || echo "NET rankings scraper failed (may require manual export)"
+  run: |
+    python scrape_net_rankings.py \
+      || python scrape_net_rankings.py --latest-manual-if-new \
+      || echo "::warning::NET rankings scrape blocked and no usable manual export found"
   continue-on-error: true
 ```
 
 **Workflow behavior:**
 - Attempts auto-scrape on every run (Tues/Sat 9 AM PST)
-- Continues even if scraper fails (won't block other tasks)
-- You'll see warning in logs if it fails
-- Schedule filter will use polls-only mode
+- If blocked, falls back to the newest manual export (`--latest-manual-if-new`), skipping it if it is already in the master
+- Continues even if both fail (won't block other tasks)
+- Schedule filter keeps using the latest NET data already in the master, plus polls
 
 ## Troubleshooting
 
