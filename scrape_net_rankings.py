@@ -465,6 +465,26 @@ def save_data(df: pd.DataFrame) -> bool:
         return False
 
 
+def manual_export_already_loaded(path: Path) -> bool:
+    """
+    True if the master file already holds rows for this manual export's date
+    (the YYYYMMDD in its filename, compared against the master's date column).
+
+    Stops the CI fallback from re-appending the same export under a new
+    run_date on every scheduled run.
+    """
+    m = re.search(r'(\d{8})', path.stem)
+    master_path = DATA_DIR / "net_rankings_master.csv"
+    if not m or not master_path.exists():
+        return False
+    export_date = datetime.strptime(m.group(1), '%Y%m%d').strftime('%Y-%m-%d')
+    master = pd.read_csv(master_path, usecols=lambda c: c.lower() == 'date')
+    if master.empty:
+        return False
+    dates = pd.to_datetime(master.iloc[:, 0], errors='coerce').dt.strftime('%Y-%m-%d')
+    return export_date in set(dates.dropna())
+
+
 def main(manual_file: Optional[str] = None, use_latest_manual: bool = False):
     """
     Main execution function.
@@ -540,7 +560,24 @@ if __name__ == "__main__":
     parser.add_argument('--latest-manual', action='store_true',
                        help='Automatically use the most recent manual export file')
 
+    parser.add_argument('--latest-manual-if-new', action='store_true',
+                       help='Like --latest-manual, but do nothing (exit 0) if that export is '
+                            'already in the master file. Used as the CI fallback when the '
+                            'auto-scrape is blocked.')
+
     args = parser.parse_args()
+
+    if args.latest_manual_if_new:
+        latest = find_latest_manual_export()
+        if latest is None:
+            logger.error("Auto-scrape blocked and no manual export found; NET data is stale")
+            sys.exit(1)
+        if manual_export_already_loaded(latest):
+            logger.warning(f"Auto-scrape blocked; {latest.name} is already in the master "
+                           "file. NET data is stale until a newer manual export is uploaded.")
+            sys.exit(0)
+        success = main(manual_file=str(latest))
+        sys.exit(0 if success else 1)
 
     success = main(manual_file=args.manual, use_latest_manual=args.latest_manual)
     sys.exit(0 if success else 1)
