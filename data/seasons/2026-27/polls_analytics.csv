@@ -49,11 +49,11 @@ season,team,conference,poll_week,week_number,rank,rank_numeric,prev_rank_numeric
 2027,Minnesota,Big Ten,11/16,2,17.0,17,18.0,1.0,Rising,3,3,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
 2027,Minnesota,Big Ten,11/23,3,17.0,17,17.0,0.0,Stable,4,4,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
 2027,Minnesota,Big Ten,11/30,4,17.0,17,17.0,0.0,Stable,5,5,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
-2027,NC State,ACC,Pre,0,25.0,25,,,Unknown,1,1,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
-2027,NC State,ACC,11/9,1,,26,25.0,-1.0,Dropped,1,0,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
-2027,NC State,ACC,11/16,2,,26,26.0,0.0,Unranked,1,0,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
-2027,NC State,ACC,11/23,3,,26,26.0,0.0,Unranked,1,0,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
-2027,NC State,ACC,11/30,4,,26,26.0,0.0,Unranked,1,0,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
+2027,NC State,ACC,Pre,0,25.0,25,,,Unknown,1,1,Steady,3.0,0.0,3.0,0.0,2026-12-07,2
+2027,NC State,ACC,11/9,1,,26,25.0,-1.0,Dropped,1,0,Steady,3.0,0.0,3.0,0.0,2026-12-07,2
+2027,NC State,ACC,11/16,2,,26,26.0,0.0,Unranked,1,0,Steady,3.0,0.0,3.0,0.0,2026-12-07,2
+2027,NC State,ACC,11/23,3,,26,26.0,0.0,Unranked,1,0,Steady,3.0,0.0,3.0,0.0,2026-12-07,2
+2027,NC State,ACC,11/30,4,,26,26.0,0.0,Unranked,1,0,Steady,3.0,0.0,3.0,0.0,2026-12-07,2
 2027,Nebraska,Big Ten,Pre,0,,26,,,Unknown,0,0,Steady,1.0,0.0,1.0,0.0,2026-12-07,2
 2027,Nebraska,Big Ten,11/9,1,25.0,25,26.0,1.0,New,1,1,Steady,1.0,0.0,1.0,0.0,2026-12-07,2
 2027,Nebraska,Big Ten,11/16,2,23.0,23,25.0,2.0,Rising,2,2,Steady,1.0,0.0,1.0,0.0,2026-12-07,2
@@ -74,11 +74,11 @@ season,team,conference,poll_week,week_number,rank,rank_numeric,prev_rank_numeric
 2027,Oklahoma,SEC,11/16,2,14.0,14,14.0,0.0,Stable,3,3,Steady,2.0,1.0,1.0,0.5,2026-12-07,2
 2027,Oklahoma,SEC,11/23,3,14.0,14,14.0,0.0,Stable,4,4,Steady,2.0,1.0,1.0,0.5,2026-12-07,2
 2027,Oklahoma,SEC,11/30,4,14.0,14,14.0,0.0,Stable,5,5,Steady,2.0,1.0,1.0,0.5,2026-12-07,2
-2027,Oklahoma State,Big 12,Pre,0,22.0,22,,,Unknown,1,1,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
-2027,Oklahoma State,Big 12,11/9,1,19.0,19,22.0,3.0,Rising,2,2,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
-2027,Oklahoma State,Big 12,11/16,2,25.0,25,19.0,-6.0,Falling,3,3,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
-2027,Oklahoma State,Big 12,11/23,3,,26,25.0,-1.0,Dropped,3,0,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
-2027,Oklahoma State,Big 12,11/30,4,,26,26.0,0.0,Unranked,3,0,Steady,0.0,0.0,0.0,0.0,2026-12-07,2
+2027,Oklahoma State,Big 12,Pre,0,22.0,22,,,Unknown,1,1,Steady,2.0,0.0,2.0,0.0,2026-12-07,2
+2027,Oklahoma State,Big 12,11/9,1,19.0,19,22.0,3.0,Rising,2,2,Steady,2.0,0.0,2.0,0.0,2026-12-07,2
+2027,Oklahoma State,Big 12,11/16,2,25.0,25,19.0,-6.0,Falling,3,3,Steady,2.0,0.0,2.0,0.0,2026-12-07,2
+2027,Oklahoma State,Big 12,11/23,3,,26,25.0,-1.0,Dropped,3,0,Steady,2.0,0.0,2.0,0.0,2026-12-07,2
+2027,Oklahoma State,Big 12,11/30,4,,26,26.0,0.0,Unranked,3,0,Steady,2.0,0.0,2.0,0.0,2026-12-07,2
 2027,Ole Miss,SEC,Pre,0,19.0,19,,,Unknown,1,1,Steady,1.0,0.0,1.0,0.0,2026-12-07,2
 2027,Ole Miss,SEC,11/9,1,21.0,21,19.0,-2.0,Falling,2,2,Steady,1.0,0.0,1.0,0.0,2026-12-07,2
 2027,Ole Miss,SEC,11/16,2,19.0,19,21.0,2.0,Rising,3,3,Steady,1.0,0.0,1.0,0.0,2026-12-07,2
