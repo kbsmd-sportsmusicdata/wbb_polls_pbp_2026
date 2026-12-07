@@ -4,7 +4,7 @@
 
 The NET rankings scraper (`scrape_net_rankings.py`) is designed to automatically fetch NCAA Women's Basketball NET rankings, which are used alongside AP/Coaches polls to identify Top 50 teams for schedule filtering.
 
-**Source:** https://stats.ncaa.org/selection_rankings/nitty_gritties/48409
+**Source (2026-27):** https://stats.ncaa.org/selection_rankings/nitty_gritties/56209 (2025-26 was `48409`). The ID per season lives in `config/net_season_ids.json`; on season rollover add the new season's ID there -- no script edit needed.
 
 ## Current Status: Bot Protection
 
@@ -23,8 +23,8 @@ python scrape_net_rankings.py
 ```
 
 **When it works:**
-- Saves to `data/net_rankings/net_rankings_YYYYMMDD.csv` (snapshot)
-- Updates `data/net_rankings/net_rankings_master.csv` (cumulative)
+- Saves to `data/seasons/2026-27/net_rankings/net_rankings_YYYYMMDD.csv` (snapshot)
+- Updates `data/seasons/2026-27/net_rankings/net_rankings_master.csv` (cumulative)
 - Works from local machines without strict firewall rules
 - May work in GitHub Actions (depends on runner network)
 
@@ -33,7 +33,7 @@ python scrape_net_rankings.py
 If auto-scraping fails due to bot protection:
 
 1. **Visit NCAA Site:**
-   - Go to: https://stats.ncaa.org/selection_rankings/nitty_gritties/48409
+   - Go to: https://stats.ncaa.org/selection_rankings/nitty_gritties/56209
    - Wait for table to load (shows ~363 teams)
 
 2. **Export Data:**
@@ -44,12 +44,12 @@ If auto-scraping fails due to bot protection:
 3. **Save File:**
    ```bash
    # Save as (use current date):
-   data/net_rankings/net_rankings_manual_20260129.csv
+   data/seasons/2026-27/net_rankings/net_rankings_manual_YYYYMMDD.csv
    ```
 
 4. **Import:**
    ```bash
-   python scrape_net_rankings.py --manual data/net_rankings/net_rankings_manual_20260129.csv
+   python scrape_net_rankings.py --manual data/seasons/2026-27/net_rankings/net_rankings_manual_YYYYMMDD.csv
    ```
 
 The script will:
@@ -152,7 +152,7 @@ If NCAA site becomes permanently inaccessible, consider:
 
 ```
 scrape_net_rankings.py           # Main scraper script
-data/net_rankings/
+data/seasons/2026-27/net_rankings/   # 2025-26 files remain in data/net_rankings/
   ├── net_rankings_YYYYMMDD.csv  # Daily snapshots
   ├── net_rankings_master.csv    # Cumulative history
   └── net_rankings_manual_*.csv  # Manual exports (optional)

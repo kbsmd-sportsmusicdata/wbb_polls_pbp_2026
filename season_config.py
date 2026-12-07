@@ -115,3 +115,25 @@ def get_season_net_dir() -> Path:
         net_dir = get_season_data_dir() / "net_rankings"
     net_dir.mkdir(parents=True, exist_ok=True)
     return net_dir
+
+
+NET_IDS_PATH = Path("config") / "net_season_ids.json"
+NET_URL_TEMPLATE = "https://stats.ncaa.org/selection_rankings/nitty_gritties/{id}"
+
+
+def get_net_rankings_url() -> str:
+    """Return the stats.ncaa.org NET rankings URL for the current season,
+    looked up in config/net_season_ids.json.
+
+    Raises KeyError loudly if the season has no entry -- scraping a stale
+    season's page silently would be worse than failing visibly.
+    """
+    season = str(get_current_season())
+    with open(NET_IDS_PATH) as f:
+        ids = json.load(f)["ids"]
+    if season not in ids:
+        raise KeyError(
+            f"No NET ranking ID for season {season} in {NET_IDS_PATH}. "
+            f'Add it under "ids", e.g. "{season}": "<ID from the stats.ncaa.org URL>".'
+        )
+    return NET_URL_TEMPLATE.format(id=ids[season])

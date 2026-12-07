@@ -37,7 +37,7 @@
 
 ## Method 2: Your Current Scraper (stats.ncaa.org) ✅
 
-**Source:** `https://stats.ncaa.org/selection_rankings/nitty_gritties/48409`
+**Source:** `https://stats.ncaa.org/selection_rankings/nitty_gritties/48409` (2025-26; 2026-27 is `56209`, see `config/net_season_ids.json`)
 
 **Columns Available (23):**
 - `date` - Poll date
@@ -100,6 +100,8 @@ date,team,conference,net_rank,PrevNET,AvgOppNETRank...
 
 ## Your Current Scraper Status
 
+> 2025-26 file paths below; 2026-27 files live in `data/seasons/2026-27/net_rankings/`.
+
 **Last Successful Scrape:** 2026-01-29
 **Teams Scraped:** 363
 **Data Quality:** ✅ Excellent
@@ -115,4 +117,4 @@ date,team,conference,net_rank,PrevNET,AvgOppNETRank...
 
 **No action needed!** Your existing NET rankings scraper is superior to the wehoop R method in every way. The stats.ncaa.org endpoint provides richer data and works reliably, while the NCAA.com endpoint (used by wehoop) is locked down and provides less information.
 
-**Keep using:** `scrape_net_rankings.py` with `https://stats.ncaa.org/selection_rankings/nitty_gritties/48409`
+**Keep using:** `scrape_net_rankings.py` (URL ID per season in `config/net_season_ids.json`; 2026-27 = `56209`)

@@ -1,0 +1,7 @@
+{
+  "_comment": "Maps the pipeline season (the 'season' value in poll_week_windows.json, e.g. 2027 = 2026-27) to the stats.ncaa.org selection_rankings/nitty_gritties/<ID> page for that season's NET rankings. On season rollover, add the new season's ID here -- no script edit needed. Find the ID in the URL of the NET page on stats.ncaa.org.",
+  "ids": {
+    "2026": "48409",
+    "2027": "56209"
+  }
+}
