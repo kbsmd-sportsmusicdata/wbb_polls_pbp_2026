@@ -4,7 +4,7 @@
     "polls_released": 7,
     "complete_weeks": 6,
     "teams": 29,
-    "unique_games": 307,
+    "unique_games": 308,
     "upsets": 11,
     "top25_matchups": 27,
     "min_games_per_team": 9,
@@ -110,7 +110,7 @@
           "metric": "unique_games",
           "op": ">=",
           "need": 20,
-          "have": 307,
+          "have": 308,
           "met": true
         }
       ]
@@ -193,7 +193,7 @@
           "metric": "unique_games",
           "op": ">=",
           "need": 50,
-          "have": 307,
+          "have": 308,
           "met": true
         }
       ]
@@ -302,7 +302,7 @@
           "metric": "unique_games",
           "op": ">=",
           "need": 150,
-          "have": 307,
+          "have": 308,
           "met": true
         },
         {
