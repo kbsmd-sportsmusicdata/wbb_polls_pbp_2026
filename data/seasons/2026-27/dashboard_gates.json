@@ -1,10 +1,10 @@
 {
-  "run_date": "2026-12-26",
+  "run_date": "2026-12-29",
   "metrics": {
     "polls_released": 8,
     "complete_weeks": 7,
     "teams": 29,
-    "unique_games": 359,
+    "unique_games": 361,
     "upsets": 14,
     "top25_matchups": 35,
     "min_games_per_team": 12,
@@ -110,7 +110,7 @@
           "metric": "unique_games",
           "op": ">=",
           "need": 20,
-          "have": 359,
+          "have": 361,
           "met": true
         }
       ]
@@ -193,7 +193,7 @@
           "metric": "unique_games",
           "op": ">=",
           "need": 50,
-          "have": 359,
+          "have": 361,
           "met": true
         }
       ]
@@ -302,7 +302,7 @@
           "metric": "unique_games",
           "op": ">=",
           "need": 150,
-          "have": 359,
+          "have": 361,
           "met": true
         },
         {
